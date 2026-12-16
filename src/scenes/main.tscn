@@ -1,0 +1,94 @@
+[gd_scene format=4 uid="uid://cy02uu57sroqr"]
+
+[ext_resource type="PackedScene" uid="uid://dcyawds43qoat" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://buvnebdm7ge10" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://bfa3buax6e87x" path="res://icon.svg" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://cycvp2vxxwnml" path="res://sprites/sky.png" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dnqqjhv38ctup" path="res://sprites/crap_floors.png" id="4_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dujww46bsunxr" path="res://sprites/crap_ceiling.png" id="5_tefeu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
+texture = ExtResource("2_0wfyh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tbgi4"]
+texture = ExtResource("3_jyhfs")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
+texture = ExtResource("4_tbgi4")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
+texture = ExtResource("5_tefeu")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_slkoe"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_sugp2")
+sources/1 = SubResource("TileSetAtlasSource_tbgi4")
+sources/2 = SubResource("TileSetAtlasSource_tefeu")
+sources/3 = SubResource("TileSetAtlasSource_o6xl0")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slkoe"]
+custom_solver_bias = 1.0
+size = Vector2(3000, 64)
+
+[node name="Main" type="Node" unique_id=961346110]
+script = ExtResource("1_sugp2")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=802746082]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=889160065]
+tile_map_data = PackedByteArray("AAD8/wkAAgAAAAAAAAD9/wkAAgABAAAAAAD+/wkAAgAAAAAAAAD//wkAAgABAAAAAAAAAAkAAgAAAAAAAAABAAkAAgABAAAAAAACAAkAAgAAAAAAAAADAAkAAgABAAAAAAAEAAkAAgAAAAAAAAAFAAkAAgABAAAAAAAGAAkAAgAAAAAAAAAHAAkAAgABAAAAAAAIAAkAAgAAAAAAAAAJAAkAAgABAAAAAAAKAAkAAgAAAAAAAAALAAkAAgABAAAAAAAMAAkAAgAAAAAAAAANAAkAAgABAAAAAAD8/wAAAwABAAAAAAD9/wAAAwAAAAAAAAD+/wAAAwABAAAAAAD//wAAAwAAAAAAAAAAAAAAAwABAAAAAAABAAAAAwAAAAAAAAACAAAAAwABAAAAAAADAAAAAwAAAAAAAAAEAAAAAwABAAAAAAAFAAAAAwAAAAAAAAAGAAAAAwABAAAAAAAHAAAAAwAAAAAAAAAIAAAAAwABAAAAAAAJAAAAAwAAAAAAAAAKAAAAAwABAAAAAAALAAAAAwAAAAAAAAAMAAAAAwABAAAAAAANAAAAAwAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAANAAIAAQAAAAAAAAANAAMAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAANAAYAAQAAAAAAAAANAAcAAQAAAAAAAAANAAgAAQAAAAAAAAAMAAgAAQAAAAAAAAALAAgAAQAAAAAAAAAKAAgAAQAAAAAAAAAJAAgAAQAAAAAAAAAIAAgAAQAAAAAAAAAHAAgAAQAAAAAAAAAGAAgAAQAAAAAAAAAFAAgAAQAAAAAAAAAEAAgAAQAAAAAAAAADAAgAAQAAAAAAAAACAAgAAQAAAAAAAAABAAgAAQAAAAAAAAAAAAgAAQAAAAAAAAD//wgAAQAAAAAAAAD+/wgAAQAAAAAAAAD9/wgAAQAAAAAAAAD8/wgAAQAAAAAAAAD8/wcAAQAAAAAAAAD8/wYAAQAAAAAAAAD8/wUAAQAAAAAAAAD8/wQAAQAAAAAAAAD8/wMAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD9/wQAAQAAAAAAAAD+/wQAAQAAAAAAAAD//wQAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAQAAQAAAAAAAAAJAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAALAAUAAQAAAAAAAAAKAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD9/wYAAQAAAAAAAAD+/wYAAQAAAAAAAAD//wYAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAACAAYAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAYAAQAAAAAAAAAFAAYAAQAAAAAAAAAGAAYAAQAAAAAAAAAHAAYAAQAAAAAAAAAIAAYAAQAAAAAAAAAJAAYAAQAAAAAAAAAKAAYAAQAAAAAAAAALAAYAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAcAAQAAAAAAAAALAAcAAQAAAAAAAAAKAAcAAQAAAAAAAAAJAAcAAQAAAAAAAAAIAAcAAQAAAAAAAAAHAAcAAQAAAAAAAAAGAAcAAQAAAAAAAAAFAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAADAAcAAQAAAAAAAAACAAcAAQAAAAAAAAABAAcAAQAAAAAAAAAAAAcAAQAAAAAAAAD//wcAAQAAAAAAAAD+/wcAAQAAAAAAAAD9/wcAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_slkoe")
+
+[node name="Player" parent="." unique_id=322838786 instance=ExtResource("1_o5qli")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1305882687]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=763233193]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_slkoe")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=2018502605]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_slkoe")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1534625111]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=2070555573]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=1996374472]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "its christmas spirit time
+press space or mouse button to jump"
+horizontal_alignment = 1
+vertical_alignment = 1
